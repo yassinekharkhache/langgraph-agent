@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
-@app.post("/ask")
+@app.post("/")
 def ask(data: AskRequest):
     try:
         result = get_graph().invoke(
