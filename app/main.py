@@ -12,9 +12,9 @@ logger = logging.getLogger(__name__)
 app = FastAPI()
 
 @app.post("/")
-def ask(data: AskRequest):
+async def ask(data: AskRequest):
     try:
-        result = get_graph().invoke(
+        result = await get_graph().ainvoke(
             {"messages": [HumanMessage(content=data.question)]},
             {"recursion_limit": config.RECURSION_LIMIT},
         )
