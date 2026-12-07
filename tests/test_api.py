@@ -10,7 +10,7 @@ class FakeGraph:
     def __init__(self, messages):
         self._messages = messages
 
-    def invoke(self, *_args, **_kwargs):
+    async def ainvoke(self, *_args, **_kwargs):
         return {"messages": self._messages}
 
 
@@ -51,7 +51,7 @@ def test_ask_rejects_empty_question():
 
 def test_ask_returns_502_when_agent_fails(monkeypatch):
     class Broken:
-        def invoke(self, *_a, **_k):
+        def ainvoke(self, *_a, **_k):
             raise ConnectionError("ollama down")
 
     monkeypatch.setattr("app.main.get_graph", lambda: Broken())
